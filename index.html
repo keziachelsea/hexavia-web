@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero container">
+    <h1>Engineered to Stay</h1>
+    <p class="slogan">An innovative design lab specializing in multifunctional products.</p>
+</section>
+
+<section class="container" style="margin-top: 40px;">
+    <div class="grid-2">
+        <div class="glass-card">
+            <h2>Who Are We</h2>
+            <p>Our vision is to make everyday activities more comfortable. Our mission is centered on solving daily problems through Additive Manufacturing rather than total replacement.</p>
+        </div>
+        
+        <div class="glass-card">
+            <h2>Products: Holvera</h2>
+            <img src="{{ url_for('static', filename='images/holvera_placeholder.png') }}" alt="Holvera 3D-Printed Umbrella Grip" style="width: 100%; border-radius: 10px; margin-bottom: 20px; opacity: 0.8;">
+            <p><strong>Holvera</strong> is a 3D-printed double-sided umbrella and fan grip holder.</p>
+            <ul style="line-height: 1.6;">
+                <li><strong>Price:</strong> IDR 50,000</li>
+                <li><strong>Material:</strong> FDM 3D-printed plastic construction</li>
+                <li><strong>Features:</strong> Dual-function hook for lightweight items, decorative charm</li>
+                <li><strong>Purchase:</strong> Direct sales at campus exhibitions via digital payments</li>
+                <li><strong>Policy:</strong> 7-day replacement for defective units</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

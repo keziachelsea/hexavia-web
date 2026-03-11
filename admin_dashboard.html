@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container" style="padding-top: 40px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1>Admin Dashboard</h1>
+        <p class="slogan">Manage your collected data in one place.</p>
+    </div>
+
+    <!-- Student Registration Table -->
+    <div class="glass-card" style="padding: 30px;">
+        <h2 style="margin-bottom: 20px; color: var(--color-light);">Student Registrations</h2>
+        
+        {% if students %}
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Angkatan</th>
+                        <th>Phone</th>
+                        <th>Year of Study</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><strong>{{ student.full_name }}</strong></td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.year_of_student }}</td>
+                        <td>{{ student.phone_number }}</td>
+                        <td><span class="badge">{{ student.year_of_study }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--color-text-muted);">No student registrations found yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Talent Signup Table -->
+    <div class="glass-card" style="padding: 30px; margin-top: 40px;">
+        <h2 style="margin-bottom: 20px; color: var(--color-light);">Talent Signups</h2>
+        
+        {% if talents %}
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role applying for</th>
+                        <th>Skills Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for talent in talents %}
+                    <tr>
+                        <td>{{ talent.id }}</td>
+                        <td>{{ talent.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td><strong>{{ talent.full_name }}</strong></td>
+                        <td>{{ talent.email }}</td>
+                        <td>{{ talent.phone_number }}</td>
+                        <td><span class="badge badge-pink">{{ talent.role }}</span></td>
+                        <td style="max-width: 250px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="{{ talent.skills_description }}">
+                            {{ talent.skills_description }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color: var(--color-text-muted);">No talent signups found yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

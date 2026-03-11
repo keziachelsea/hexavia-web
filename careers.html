@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container" style="padding-top: 60px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1>Join Hexavia</h1>
+        <p class="slogan">We are currently recruiting two staff members for each department.</p>
+    </div>
+
+    <div class="grid-2">
+        <!-- Student Registration Form -->
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px;">New Student Registration</h2>
+            <form action="{{ url_for('careers') }}" method="POST">
+                <input type="hidden" name="form_type" value="student_registration">
+                
+                <div class="form-group">
+                    <label for="reg_full_name">Full Name</label>
+                    <input type="text" id="reg_full_name" name="full_name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg_email">Student Email</label>
+                    <input type="email" id="reg_email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg_year_of_student">Year of Student (Angkatan)</label>
+                    <input type="text" id="reg_year_of_student" name="year_of_student" placeholder="e.g. 2024" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg_phone">Phone Number</label>
+                    <input type="tel" id="reg_phone" name="phone_number" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg_year_of_study">Year of Study</label>
+                    <select id="reg_year_of_study" name="year_of_study" class="form-control" required style="background: rgba(0,0,0,0.6);">
+                        <option value="" disabled selected>Select Year</option>
+                        <option value="Year 1">Year 1</option>
+                        <option value="Year 2">Year 2</option>
+                        <option value="Year 3">Year 3</option>
+                        <option value="Year 4">Year 4</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Register as Student</button>
+            </form>
+        </div>
+
+        <!-- Talent Signup Form -->
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px;">Talent Signup</h2>
+            <form action="{{ url_for('careers') }}" method="POST">
+                <input type="hidden" name="form_type" value="talent_signup">
+                
+                <div class="form-group">
+                    <label for="talent_full_name">Full Name</label>
+                    <input type="text" id="talent_full_name" name="full_name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="talent_email">Email</label>
+                    <input type="email" id="talent_email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="talent_phone">Phone Number</label>
+                    <input type="tel" id="talent_phone" name="phone_number" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="talent_role">Department Role</label>
+                    <select id="talent_role" name="role" class="form-control" required style="background: rgba(0,0,0,0.6);">
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="Management">Management (Strategic thinking for M&A)</option>
+                        <option value="Finance">Finance (Accounting accuracy)</option>
+                        <option value="Creative Design">Creative Design (Design software proficiency)</option>
+                        <option value="Quality Control">Quality Control</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="talent_skills">Skills Description</label>
+                    <textarea id="talent_skills" name="skills_description" class="form-control" placeholder="Describe your relevant skills..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Apply for Role</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
